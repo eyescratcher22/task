@@ -1,5 +1,5 @@
 /* ===================================================
-   App.css — Global layout structure for FinTrack.
+   App.css - Global layout structure for FinTrack.
 
    The shell is a simple CSS Grid:
      [header spans full width]
@@ -20,7 +20,7 @@
   transition: background var(--transition-normal), color var(--transition-normal);
 }
 
-/* Body area — everything below the header */
+/* Body area - everything below the header */
 .app-body {
   display: flex;
   flex: 1;
@@ -28,12 +28,14 @@
   min-height: 0;
 }
 
-/* Main content area — sits to the right of the sidebar */
+/* Main content area - sits to the right of the sidebar */
 .app-main {
   flex: 1;
-  margin-left: 220px; /* matches sidebar width */
+  margin-left: 220px;
+  /* matches sidebar width */
   padding: var(--space-8) var(--space-8);
-  min-height: calc(100vh - 58px); /* fill remaining height */
+  min-height: calc(100vh - 58px);
+  /* fill remaining height */
   max-width: 1200px;
 
   /* Prevent content from touching the edge on very wide screens */
@@ -85,11 +87,11 @@
   .app-main {
     padding: var(--space-6);
   }
-  
+
   .dashboard__grid {
     grid-template-columns: 1fr;
   }
-  
+
   .dashboard__grid-side {
     position: static;
   }

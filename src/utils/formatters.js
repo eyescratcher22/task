@@ -37,7 +37,7 @@ export function formatDate(dateStr) {
 }
 
 /**
- * Short date — just month and day.
+ * Short date - just month and day.
  * e.g. "2026-03-28" → "Mar 28"
  */
 export function formatDateShort(dateStr) {

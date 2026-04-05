@@ -1,6 +1,6 @@
-# FinTrack — Personal Finance Dashboard
+# FinTrack - Personal Finance Dashboard
 
-A clean, interactive finance dashboard built as part of a frontend developer intern assignment. It lets users track income, expenses, and spending patterns — with role-based UI, dark mode, and local storage persistence.
+A clean, interactive finance dashboard built as part of a frontend developer intern assignment. It lets users track income, expenses, and spending patterns - with role-based UI, dark mode, and local storage persistence.
 
 ---
 
@@ -11,7 +11,7 @@ A clean, interactive finance dashboard built as part of a frontend developer int
 | Framework | React 18 + Vite | Fast DX, modern tooling, industry standard |
 | Styling | Vanilla CSS (custom properties) | Full control, no abstraction overhead |
 | Charts | Recharts | React-native, lightweight, composable |
-| State | Context + useReducer | Right-sized — not too simple, not Redux-heavy |
+| State | Context + useReducer | Right-sized - not too simple, not Redux-heavy |
 | Persistence | localStorage | Zero dependency, works offline |
 
 ---
@@ -19,12 +19,12 @@ A clean, interactive finance dashboard built as part of a frontend developer int
 ## Features
 
 ### Core
-- **Dashboard overview** — Total balance, income, and expense summary cards with month-over-month trend badges
-- **Balance trend chart** — Area chart showing income vs expenses across 6 months (Oct 2025 – Mar 2026)
-- **Spending breakdown** — Interactive donut chart with per-category breakdown and a custom legend
-- **Transaction list** — 78 realistic mock transactions across 10 categories
-- **Filters + search** — Filter by type (income/expense), category, free-text search, and multiple sort options
-- **Insights page** — Six data-derived insights: top category, monthly comparison, avg daily spend, largest transaction, savings rate, income/expense ratio
+- **Dashboard overview** - Total balance, income, and expense summary cards with month-over-month trend badges
+- **Balance trend chart** - Area chart showing income vs expenses across 6 months (Oct 2025 – Mar 2026)
+- **Spending breakdown** - Interactive donut chart with per-category breakdown and a custom legend
+- **Transaction list** - 78 realistic mock transactions across 10 categories
+- **Filters + search** - Filter by type (income/expense), category, free-text search, and multiple sort options
+- **Insights page** - Six data-derived insights: top category, monthly comparison, avg daily spend, largest transaction, savings rate, income/expense ratio
 
 ### Role-Based UI
 Switch between **Viewer** and **Admin** using the dropdown in the header.
@@ -39,11 +39,11 @@ Switch between **Viewer** and **Admin** using the dropdown in the header.
 | Export CSV | ❌ | ✅ |
 
 ### Optional Enhancements (all implemented)
-- **Dark mode** — System-quality dark theme via CSS custom properties, persisted
-- **Local storage** — Transactions, theme, and role survive page refresh
-- **CSV export** — Exports currently filtered transactions (Admin only)
-- **Animations** — Modal entry animation, hover lift, smooth transitions throughout
-- **Responsive** — Works at desktop (1024px+), tablet (768–1024px), and mobile (<768px) with a bottom nav bar
+- **Dark mode** - System-quality dark theme via CSS custom properties, persisted
+- **Local storage** - Transactions, theme, and role survive page refresh
+- **CSV export** - Exports currently filtered transactions (Admin only)
+- **Animations** - Modal entry animation, hover lift, smooth transitions throughout
+- **Responsive** - Works at desktop (1024px+), tablet (768–1024px), and mobile (<768px) with a bottom nav bar
 
 ---
 
@@ -106,7 +106,7 @@ No environment variables or backend required. Everything runs locally with mock 
 ## Design Decisions
 
 ### Why vanilla CSS over Tailwind?
-Tailwind is a great tool, but it obscures the actual CSS knowledge. Using custom properties directly shows you can design a coherent system — consistent spacing scale, semantic colour tokens, proper dark mode — without a framework doing it for you.
+Tailwind is a great tool, but it obscures the actual CSS knowledge. Using custom properties directly shows you can design a coherent system - consistent spacing scale, semantic colour tokens, proper dark mode - without a framework doing it for you.
 
 ### Why Context + useReducer over Redux?
 Redux adds boilerplate (actions, reducers in separate files, middleware setup) that doesn't pay off at this scale. `useReducer` gives the same predictable state update pattern with far less ceremony. If this app grew significantly, migrating to Zustand or Redux Toolkit would be straightforward.
@@ -135,7 +135,7 @@ state = {
 }
 ```
 
-Actions are dispatched via `useReducer` — every state change goes through the reducer, making the data flow unidirectional and easy to trace.
+Actions are dispatched via `useReducer` - every state change goes through the reducer, making the data flow unidirectional and easy to trace.
 
 ---
 
@@ -155,4 +155,4 @@ Mock data covers **78 transactions** from October 2025 to March 2026 across:
 - 3 income sources: Salary (₹5,200/month), Freelance (variable), Investment Returns
 - 7 expense categories: Food & Dining, Transportation, Shopping, Bills & Utilities, Entertainment, Healthcare, Education
 
-The data is intentionally non-uniform — some months have bigger splurges, income varies — so the charts look real rather than perfectly patterned.
+The data is intentionally non-uniform - some months have bigger splurges, income varies - so the charts look real rather than perfectly patterned.

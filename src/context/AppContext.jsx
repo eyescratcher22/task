@@ -2,7 +2,7 @@
  * AppContext.jsx
  *
  * Central state management for FinTrack.
- * Using React Context + useReducer — the right tool for this scale.
+ * Using React Context + useReducer - the right tool for this scale.
  * Redux would be overkill here; a simple useState per component
  * would make state sharing messy. This sits comfortably in the middle.
  */
@@ -58,7 +58,7 @@ function reducer(state, action) {
     case 'ADD_TRANSACTION': {
       const newTxn = {
         ...action.payload,
-        id: `txn_${Date.now()}`,  // Simple ID — good enough for mock data
+        id: `txn_${Date.now()}`,  // Simple ID - good enough for mock data
       }
       return {
         ...state,
@@ -141,7 +141,7 @@ export function AppProvider({ children }) {
       localStorage.setItem('fintrack_theme', state.theme)
       localStorage.setItem('fintrack_role', state.role)
     } catch {
-      // Silently fail — the app still works without persistence
+      // Silently fail - the app still works without persistence
     }
   }, [state.transactions, state.theme, state.role])
 
@@ -162,7 +162,7 @@ export function AppProvider({ children }) {
 // ─────────────────────────────────────────────────────
 
 /**
- * useAppContext — the only way components should access global state.
+ * useAppContext - the only way components should access global state.
  * Throwing an error here catches the case where someone forgets
  * to wrap with AppProvider.
  */

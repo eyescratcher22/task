@@ -2,7 +2,7 @@
  * SpendingBreakdown.jsx
  *
  * Donut (Pie) chart showing expense breakdown by category.
- * Custom legend sits alongside the chart — no Recharts default legend.
+ * Custom legend sits alongside the chart - no Recharts default legend.
  */
 
 import React, { useState } from 'react'
@@ -33,7 +33,7 @@ const CustomTooltip = ({ active, payload }) => {
 
 export default function SpendingBreakdown() {
   const { state } = useAppContext()
-  const data = getSpendingByCategory(state.transactions)
+  const data = getSpendingByCategory(state.transactions.filter(t => t.type === 'expense'))
   const [activeIndex, setActiveIndex] = useState(null)
 
   if (data.length === 0) {
@@ -96,8 +96,8 @@ export default function SpendingBreakdown() {
             </span>
             <span className="breakdown__center-value">
               {formatCurrency(
-                activeIndex !== null 
-                  ? data[activeIndex].amount 
+                activeIndex !== null
+                  ? data[activeIndex].amount
                   : data.reduce((s, d) => s + d.amount, 0)
               )}
             </span>

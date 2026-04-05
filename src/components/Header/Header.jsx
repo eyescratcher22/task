@@ -1,6 +1,6 @@
 /**
  * Header.jsx
- * Top navigation bar — app logo, role switcher, theme toggle.
+ * Top navigation bar - app logo, role switcher, theme toggle.
  */
 
 import React from 'react'

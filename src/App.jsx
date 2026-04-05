@@ -25,7 +25,7 @@ import QuickTransfer from './components/QuickTransfer/QuickTransfer'
 import RecentActivity from './components/RecentActivity/RecentActivity'
 import './App.css'
 
-// Inner shell — needs access to context (must be inside AppProvider)
+// Inner shell - needs access to context (must be inside AppProvider)
 function AppShell() {
   const { state } = useAppContext()
   const { activeTab } = state
@@ -44,13 +44,13 @@ function AppShell() {
         </main>
       </div>
 
-      {/* Modal is rendered here — always in the tree but hidden via state */}
+      {/* Modal is rendered here - always in the tree but hidden via state */}
       <TransactionForm />
     </div>
   )
 }
 
-// Dashboard view — composed from charts + widgets + summary components
+// Dashboard view - composed from charts + widgets + summary components
 function DashboardView() {
   return (
     <div className="dashboard">
@@ -79,7 +79,7 @@ function DashboardView() {
   )
 }
 
-// Root export — AppProvider wraps everything
+// Root export - AppProvider wraps everything
 export default function App() {
   return (
     <AppProvider>

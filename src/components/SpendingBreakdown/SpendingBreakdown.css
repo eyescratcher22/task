@@ -6,7 +6,7 @@
   align-items: center;
 }
 
-/* Chart area — relative so the center label can be overlaid */
+/* Chart area - relative so the center label can be overlaid */
 .breakdown__chart {
   position: relative;
   display: flex;
@@ -91,6 +91,7 @@
     grid-template-columns: 1fr;
     justify-items: center;
   }
+
   .breakdown__legend {
     width: 100%;
     max-height: none;

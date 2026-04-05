@@ -21,7 +21,7 @@ export default function TransactionRow({ transaction }) {
   }
 
   const handleDelete = () => {
-    // Simple confirm — in a real app you'd use a custom modal
+    // Simple confirm - in a real app you'd use a custom modal
     if (window.confirm(`Delete "${description}"?`)) {
       dispatch({ type: 'DELETE_TRANSACTION', payload: id })
     }

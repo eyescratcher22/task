@@ -21,7 +21,7 @@
 /* Base insight card */
 .insight-card {
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 2px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: var(--space-6);
   box-shadow: var(--shadow-sm);
@@ -29,16 +29,38 @@
   flex-direction: column;
   gap: var(--space-4);
   align-items: flex-start;
-  transition: box-shadow var(--transition-normal), transform var(--transition-fast);
+  transition: all var(--transition-normal);
   backdrop-filter: blur(12px);
   position: relative;
   overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+}
+
+.insight-card--active {
+  border-color: var(--accent);
+  background: var(--bg-surface-elevated);
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-4px);
+}
+
+.insight-card--active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--accent);
 }
 
 .insight-card::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 2px;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
   background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
   opacity: 0.5;
 }
@@ -49,7 +71,11 @@
   border-color: var(--text-primary);
 }
 
-/* Icon wrapper — keeps icon from shrinking */
+.insight-details .insight-card::before {
+  display: none;
+}
+
+/* Icon wrapper - keeps icon from shrinking */
 .insight-card__icon-wrap {
   display: flex;
   align-items: center;
@@ -125,11 +151,6 @@
   color: var(--expense-text);
 }
 
-/* Ratio card */
-.insight-card--ratio {
-  /* No longer full width to prevent empty space */
-}
-
 /* Ratio bar */
 .ratio-bar {
   display: flex;
@@ -167,8 +188,14 @@
   font-weight: var(--weight-medium);
 }
 
-.ratio-label--income { color: var(--income); }
-.ratio-label--expense { color: var(--expense); flex-direction: row-reverse; }
+.ratio-label--income {
+  color: var(--income);
+}
+
+.ratio-label--expense {
+  color: var(--expense);
+  flex-direction: row-reverse;
+}
 
 .ratio-label__dot {
   width: 8px;
@@ -177,8 +204,194 @@
   flex-shrink: 0;
 }
 
-.ratio-label--income .ratio-label__dot { background: var(--income); }
-.ratio-label--expense .ratio-label__dot { background: var(--expense); }
+.ratio-label--income .ratio-label__dot {
+  background: var(--income);
+}
+
+.ratio-label--expense .ratio-label__dot {
+  background: var(--expense);
+}
+
+/* Details Sidebar & Backdrop */
+.insight-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: var(--z-modal);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.insight-details {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 500px;
+  max-width: 90vw;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  padding: var(--space-8);
+  z-index: calc(var(--z-modal) + 1);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.insight-details__header {
+  margin-bottom: var(--space-8);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.insight-details__title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  letter-spacing: -0.5px;
+}
+
+.insight-details__close {
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: var(--space-3);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.insight-details__close:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  transform: rotate(90deg);
+}
+
+.insight-details__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.detail-section__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.detail-chart-container {
+  width: 100%;
+  height: 240px;
+  background: var(--bg-sunken);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.detail-table-container {
+  background: var(--bg-sunken);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.net-positive {
+  color: var(--income);
+  font-weight: var(--weight-bold);
+}
+
+.net-negative {
+  color: var(--expense);
+  font-weight: var(--weight-bold);
+}
+
+/* Detail Table */
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.details-table th {
+  text-align: left;
+  padding: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.details-table td {
+  padding: var(--space-5) var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.details-table tr:hover td {
+  background: var(--bg-hover);
+}
+
+.details-table__amount {
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.details-table__amount--expense {
+  color: var(--expense);
+}
+
+.details-table__amount--income {
+  color: var(--income);
+}
 
 /* Responsive */
 @media (max-width: 1024px) {
@@ -186,14 +399,22 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
 @media (max-width: 768px) {
   .insights-grid {
     grid-template-columns: 1fr;
   }
-  .insight-card--ratio {
-    grid-column: auto;
-  }
+
   .insight-card__value {
     font-size: var(--text-lg);
+  }
+
+  .insight-details {
+    width: 100%;
+    padding: var(--space-6);
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
   }
 }

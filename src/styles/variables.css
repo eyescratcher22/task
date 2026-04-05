@@ -1,11 +1,13 @@
 /* ===================================================
-   Design tokens — single source of truth for all colors,
+   Design tokens - single source of truth for all colors,
    spacing, and typographic decisions in FinTrack.
    Inspired by the calm professionalism of tools like
    Linear and Stripe's dashboard aesthetic.
 =================================================== */
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -17,51 +19,51 @@
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   /* --- Font sizes (fluid) --- */
-  --text-xs:   0.72rem;
-  --text-sm:   0.825rem;
+  --text-xs: 0.72rem;
+  --text-sm: 0.825rem;
   --text-base: 0.925rem;
-  --text-md:   1rem;
-  --text-lg:   1.125rem;
-  --text-xl:   1.35rem;
-  --text-2xl:  1.65rem;
-  --text-3xl:  2.1rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.65rem;
+  --text-3xl: 2.1rem;
 
   /* --- Font weights --- */
   --weight-regular: 400;
-  --weight-medium:  500;
+  --weight-medium: 500;
   --weight-semibold: 600;
-  --weight-bold:    700;
+  --weight-bold: 700;
 
   /* --- Spacing scale --- */
-  --space-1:  0.25rem;
-  --space-2:  0.5rem;
-  --space-3:  0.75rem;
-  --space-4:  1rem;
-  --space-5:  1.25rem;
-  --space-6:  1.5rem;
-  --space-8:  2rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
 
   /* --- Border radius --- */
-  --radius-sm:   6px;
-  --radius-md:   10px;
-  --radius-lg:   14px;
-  --radius-xl:   20px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
   --radius-full: 9999px;
 
   /* --- Transitions --- */
-  --transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow:   400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
 
   /* --- Z-index layers --- */
-  --z-base:    1;
+  --z-base: 1;
   --z-dropdown: 100;
   --z-overlay: 200;
-  --z-modal:   300;
-  --z-toast:   400;
+  --z-modal: 300;
+  --z-toast: 400;
 }
 
 /* -----------------------------------------------
@@ -69,52 +71,57 @@
 ----------------------------------------------- */
 [data-theme="light"] {
   /* Backgrounds */
-  --bg-canvas:      #f0f0f0;   /* slightly gray to make surface stand out */
-  --bg-surface:     #ffffff;   /* cards */
-  --bg-elevated:    #ffffff;   
-  --bg-sunken:      #e5e5e5;   
-  --bg-hover:       #fafafa;   
+  --bg-canvas: #f0f0f0;
+  /* slightly gray to make surface stand out */
+  --bg-surface: #ffffff;
+  /* cards */
+  --bg-elevated: #ffffff;
+  --bg-sunken: #e5e5e5;
+  --bg-hover: #fafafa;
 
   /* Text */
-  --text-primary:   #000000;   
-  --text-secondary: #666666;   
-  --text-tertiary:  #999999;   
-  --text-disabled:  #cccccc;
+  --text-primary: #000000;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  --text-disabled: #cccccc;
 
   /* Borders */
-  --border-subtle:  #e5e5e5;
+  --border-subtle: #e5e5e5;
   --border-default: #d4d4d4;
-  --border-strong:  #a3a3a3;
+  --border-strong: #a3a3a3;
 
   /* Accent */
-  --accent:         #000000;
-  --accent-hover:   #222222;
-  --accent-soft:    #e5e5e5;
-  --accent-text:    #ffffff;
+  --accent: #000000;
+  --accent-hover: #222222;
+  --accent-soft: #e5e5e5;
+  --accent-text: #ffffff;
 
   /* Semantic (Luxury) */
-  --income:         #2d5a27; /* Deep emerald */
-  --income-soft:    #e5efe5;
-  --income-text:    #1f3d1b;
+  --income: #2d5a27;
+  /* Deep emerald */
+  --income-soft: #e5efe5;
+  --income-text: #1f3d1b;
 
-  --expense:        #8c2b2b; /* Deep ruby */
-  --expense-soft:   #f7e8e8;
-  --expense-text:   #5c1c1c;
+  --expense: #8c2b2b;
+  /* Deep ruby */
+  --expense-soft: #f7e8e8;
+  --expense-text: #5c1c1c;
 
-  --warning:        #b8860b; /* Dark goldenrod */
-  --warning-soft:   #fdf6e3;
+  --warning: #b8860b;
+  /* Dark goldenrod */
+  --warning-soft: #fdf6e3;
 
   /* Shadows */
-  --shadow-xs:  0 1px 2px 0 rgba(0,0,0,0.03);
-  --shadow-sm:  0 1px 4px 0 rgba(0,0,0,0.05), 0 1px 2px -1px rgba(0,0,0,0.03);
-  --shadow-md:  0 4px 12px -2px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.03);
-  --shadow-lg:  0 12px 32px -6px rgba(0,0,0,0.1), 0 4px 8px -2px rgba(0,0,0,0.05);
-  --shadow-xl:  0 24px 48px -12px rgba(0,0,0,0.15);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 1px 4px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 12px 32px -6px rgba(0, 0, 0, 0.1), 0 4px 8px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 24px 48px -12px rgba(0, 0, 0, 0.15);
 
   /* Sidebar */
-  --sidebar-bg:     #ffffff;
-  --sidebar-text:   #737373;
-  --sidebar-hover:  #f5f5f5;
+  --sidebar-bg: #ffffff;
+  --sidebar-text: #737373;
+  --sidebar-hover: #f5f5f5;
   --sidebar-active: #000000;
   --sidebar-active-text: #ffffff;
   --sidebar-border: #e5e5e5;
@@ -125,52 +132,57 @@
 ----------------------------------------------- */
 [data-theme="dark"] {
   /* Backgrounds */
-  --bg-canvas:      #000000;   /* Pure OLED black */
-  --bg-surface:     #0a0a0a;   /* Subtle elevation */
-  --bg-elevated:    #111111;   
-  --bg-sunken:      #050505;   
-  --bg-hover:       #171717;
+  --bg-canvas: #000000;
+  /* Pure OLED black */
+  --bg-surface: #0a0a0a;
+  /* Subtle elevation */
+  --bg-elevated: #111111;
+  --bg-sunken: #050505;
+  --bg-hover: #171717;
 
   /* Text */
-  --text-primary:   #ffffff;
+  --text-primary: #ffffff;
   --text-secondary: #a3a3a3;
-  --text-tertiary:  #737373;
-  --text-disabled:  #404040;
+  --text-tertiary: #737373;
+  --text-disabled: #404040;
 
   /* Borders */
-  --border-subtle:  #171717;
+  --border-subtle: #171717;
   --border-default: #262626;
-  --border-strong:  #404040;
+  --border-strong: #404040;
 
   /* Accent */
-  --accent:         #ffffff;
-  --accent-hover:   #e5e5e5;
-  --accent-soft:    #1f1f1f;
-  --accent-text:    #000000;
+  --accent: #ffffff;
+  --accent-hover: #e5e5e5;
+  --accent-soft: #1f1f1f;
+  --accent-text: #000000;
 
   /* Semantic (Luxury) */
-  --income:         #7fb376; /* Soft sage */
-  --income-soft:    #1b2e1b;
-  --income-text:    #a3db98;
+  --income: #7fb376;
+  /* Soft sage */
+  --income-soft: #1b2e1b;
+  --income-text: #a3db98;
 
-  --expense:        #d66464; /* Soft rose */
-  --expense-soft:   #341a1a;
-  --expense-text:   #f28a8a;
+  --expense: #d66464;
+  /* Soft rose */
+  --expense-soft: #341a1a;
+  --expense-text: #f28a8a;
 
-  --warning:        #d4af37; /* Metallic gold */
-  --warning-soft:   #33290d;
+  --warning: #d4af37;
+  /* Metallic gold */
+  --warning-soft: #33290d;
 
   /* Shadows (subtle white glow for pure black) */
-  --shadow-xs:  0 1px 2px 0 rgba(255,255,255,0.02);
-  --shadow-sm:  0 1px 4px 0 rgba(255,255,255,0.03);
-  --shadow-md:  0 4px 12px -2px rgba(255,255,255,0.04);
-  --shadow-lg:  0 12px 32px -6px rgba(255,255,255,0.05);
-  --shadow-xl:  0 0 40px 4px rgba(255,255,255,0.03);
+  --shadow-xs: 0 1px 2px 0 rgba(255, 255, 255, 0.02);
+  --shadow-sm: 0 1px 4px 0 rgba(255, 255, 255, 0.03);
+  --shadow-md: 0 4px 12px -2px rgba(255, 255, 255, 0.04);
+  --shadow-lg: 0 12px 32px -6px rgba(255, 255, 255, 0.05);
+  --shadow-xl: 0 0 40px 4px rgba(255, 255, 255, 0.03);
 
   /* Sidebar */
-  --sidebar-bg:     #050505;
-  --sidebar-text:   #737373;
-  --sidebar-hover:  #171717;
+  --sidebar-bg: #050505;
+  --sidebar-text: #737373;
+  --sidebar-hover: #171717;
   --sidebar-active: #ffffff;
   --sidebar-active-text: #000000;
   --sidebar-border: #1a1a1a;
@@ -197,10 +209,23 @@ body {
 }
 
 /* Scrollbar styling */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: var(--radius-full); }
-::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
 
 /* Focus styles */
 :focus-visible {

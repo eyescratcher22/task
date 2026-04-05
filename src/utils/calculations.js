@@ -2,7 +2,7 @@
  * calculations.js
  *
  * All derived financial data lives here.
- * Pure functions — no side effects, no imports from React.
+ * Pure functions - no side effects, no imports from React.
  * Easy to reason about and test in isolation.
  *
  * Each function takes the full transactions array and returns
@@ -71,7 +71,7 @@ export function getMonthlyTrend(transactions) {
 export function getSpendingByCategory(transactions) {
   const totals = {}
 
-  transactions.filter(isExpense).forEach(t => {
+  transactions.forEach(t => {
     totals[t.category] = (totals[t.category] || 0) + t.amount
   })
 

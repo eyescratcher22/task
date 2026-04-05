@@ -2,7 +2,7 @@
  * mockData.js
  *
  * Static transaction data simulating 6 months of financial activity.
- * Written to feel like real spending — not perfectly distributed,
+ * Written to feel like real spending - not perfectly distributed,
  * with occasional splurges and some quieter months.
  *
  * Categories are kept to a manageable set so the pie chart
@@ -22,23 +22,23 @@ export const CATEGORIES = [
   'Investment Return',
 ]
 
-// Category color mapping — premium luxury palette
+// Category color mapping - premium luxury palette
 export const CATEGORY_COLORS = {
-  'Food & Dining':     '#7B3F00',  // Rich chocolate/amber
-  'Transportation':    '#4A5D23',  // Deep olive
-  'Shopping':          '#8c2b2b',  // Deep ruby
+  'Food & Dining': '#7B3F00',  // Rich chocolate/amber
+  'Transportation': '#4A5D23',  // Deep olive
+  'Shopping': '#8c2b2b',  // Deep ruby
   'Bills & Utilities': '#2B3A67',  // Midnight sapphire
-  'Entertainment':     '#d4af37',  // Metallic gold
-  'Healthcare':        '#416A59',  // Sea emerald
-  'Education':         '#6B445A',  // Imperial amethyst
-  'Salary':            '#2d5a27',  // Deep emerald (income)
-  'Freelance':         '#1F3A3D',  // Dark cyan
+  'Entertainment': '#d4af37',  // Metallic gold
+  'Healthcare': '#416A59',  // Sea emerald
+  'Education': '#6B445A',  // Imperial amethyst
+  'Salary': '#2d5a27',  // Deep emerald (income)
+  'Freelance': '#1F3A3D',  // Dark cyan
   'Investment Return': '#B8860B',  // Dark goldenrod (income)
 }
 
 export const INCOME_CATEGORIES = ['Salary', 'Freelance', 'Investment Return']
 
-// 6-month span: October 2025 — March 2026
+// 6-month span: October 2025 - March 2026
 export const transactions = [
   // ── MARCH 2026 ─────────────────────────────────────────────
   { id: 'txn_001', date: '2026-03-28', description: 'Monthly Salary', amount: 5200.00, type: 'income', category: 'Salary' },

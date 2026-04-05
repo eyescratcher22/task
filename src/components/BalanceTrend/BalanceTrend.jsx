@@ -3,7 +3,7 @@
  *
  * Area chart showing income vs expenses month-over-month.
  * Uses Recharts AreaChart with gradient fills.
- * Responsive — adjusts to container width automatically.
+ * Responsive - adjusts to container width automatically.
  */
 
 import React from 'react'

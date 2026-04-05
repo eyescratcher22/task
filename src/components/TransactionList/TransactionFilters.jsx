@@ -1,7 +1,7 @@
 /**
  * TransactionFilters.jsx
  * Filter bar for the transactions list.
- * All filter state lives in AppContext — this component just reads/dispatches.
+ * All filter state lives in AppContext - this component just reads/dispatches.
  */
 
 import React from 'react'
