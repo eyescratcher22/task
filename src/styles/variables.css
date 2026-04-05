@@ -1,0 +1,221 @@
+/* ===================================================
+   Design tokens — single source of truth for all colors,
+   spacing, and typographic decisions in FinTrack.
+   Inspired by the calm professionalism of tools like
+   Linear and Stripe's dashboard aesthetic.
+=================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* --- Typography --- */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* --- Font sizes (fluid) --- */
+  --text-xs:   0.72rem;
+  --text-sm:   0.825rem;
+  --text-base: 0.925rem;
+  --text-md:   1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.35rem;
+  --text-2xl:  1.65rem;
+  --text-3xl:  2.1rem;
+
+  /* --- Font weights --- */
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semibold: 600;
+  --weight-bold:    700;
+
+  /* --- Spacing scale --- */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* --- Border radius --- */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-full: 9999px;
+
+  /* --- Transitions --- */
+  --transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:   400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* --- Z-index layers --- */
+  --z-base:    1;
+  --z-dropdown: 100;
+  --z-overlay: 200;
+  --z-modal:   300;
+  --z-toast:   400;
+}
+
+/* -----------------------------------------------
+   LIGHT THEME (default)
+   Warm whites with stone-grey text. Accent is a
+   deep slate-blue — not purple, not indigo, just
+   a grounded, serious blue-grey.
+----------------------------------------------- */
+[data-theme="light"] {
+  /* Backgrounds */
+  --bg-canvas:      #f5f4f2;   /* warm off-white, never stark white */
+  --bg-surface:     #fefefe;   /* card surfaces */
+  --bg-elevated:    #ffffff;   /* modals, dropdowns */
+  --bg-sunken:      #eeece9;   /* inset areas, inputs */
+  --bg-hover:       #f0efec;   /* subtle hover states */
+
+  /* Text */
+  --text-primary:   #1a1917;   /* near-black, warm not cold */
+  --text-secondary: #5c5a56;   /* secondary labels */
+  --text-tertiary:  #8c8a85;   /* hints, placeholders */
+  --text-disabled:  #b8b5b0;
+
+  /* Borders */
+  --border-subtle:  #e5e3de;
+  --border-default: #d4d1cc;
+  --border-strong:  #b0ada8;
+
+  /* Accent — slate blue (muted, trustworthy) */
+  --accent:         #3d5a80;
+  --accent-hover:   #2d4a6e;
+  --accent-soft:    #dde5f0;
+  --accent-text:    #ffffff;
+
+  /* Semantic colours */
+  --income:         #2d7a4f;   /* forest green */
+  --income-soft:    #ddf0e6;
+  --income-text:    #1a5735;
+
+  --expense:        #943d3d;   /* deep terracotta red */
+  --expense-soft:   #fce8e8;
+  --expense-text:   #6b2626;
+
+  --warning:        #8a6320;
+  --warning-soft:   #fdf3dc;
+
+  /* Shadows */
+  --shadow-xs:  0 1px 2px 0 rgba(0,0,0,0.04);
+  --shadow-sm:  0 1px 4px 0 rgba(0,0,0,0.06), 0 1px 2px -1px rgba(0,0,0,0.04);
+  --shadow-md:  0 4px 12px -2px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.04);
+  --shadow-lg:  0 12px 32px -6px rgba(0,0,0,0.12), 0 4px 8px -2px rgba(0,0,0,0.06);
+  --shadow-xl:  0 24px 48px -12px rgba(0,0,0,0.16);
+
+  /* Sidebar */
+  --sidebar-bg:     #1e2330;
+  --sidebar-text:   #a8afc4;
+  --sidebar-hover:  #2a3040;
+  --sidebar-active: #3d5a80;
+  --sidebar-active-text: #ffffff;
+  --sidebar-border: #2a3040;
+}
+
+/* -----------------------------------------------
+   DARK THEME
+   Deep charcoal backgrounds. Same slate-blue accent.
+   Carefully balanced contrast — not harsh.
+----------------------------------------------- */
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg-canvas:      #111318;   /* deepest bg */
+  --bg-surface:     #191c24;   /* cards */
+  --bg-elevated:    #20242f;   /* modals, dropdowns */
+  --bg-sunken:      #0d0f14;   /* inputs, inset */
+  --bg-hover:       #22263200;
+
+  /* Text */
+  --text-primary:   #e8e6e1;
+  --text-secondary: #9a9893;
+  --text-tertiary:  #666460;
+  --text-disabled:  #44403c;
+
+  /* Borders */
+  --border-subtle:  #22263280;
+  --border-default: #2d3245;
+  --border-strong:  #3d4460;
+
+  /* Accent */
+  --accent:         #5b82a8;
+  --accent-hover:   #6d96bc;
+  --accent-soft:    #1e2e3e;
+  --accent-text:    #ffffff;
+
+  /* Semantic */
+  --income:         #3a9e68;
+  --income-soft:    #142b1f;
+  --income-text:    #6dcf98;
+
+  --expense:        #bf5555;
+  --expense-soft:   #2a1515;
+  --expense-text:   #e8897a;
+
+  --warning:        #c8922a;
+  --warning-soft:   #2a2010;
+
+  /* Shadows */
+  --shadow-xs:  0 1px 2px 0 rgba(0,0,0,0.3);
+  --shadow-sm:  0 1px 4px 0 rgba(0,0,0,0.4);
+  --shadow-md:  0 4px 12px -2px rgba(0,0,0,0.5);
+  --shadow-lg:  0 12px 32px -6px rgba(0,0,0,0.6);
+  --shadow-xl:  0 24px 48px -12px rgba(0,0,0,0.7);
+
+  /* Sidebar */
+  --sidebar-bg:     #0d0f14;
+  --sidebar-text:   #6b7080;
+  --sidebar-hover:  #161924;
+  --sidebar-active: #1e2e3e;
+  --sidebar-active-text: #5b82a8;
+  --sidebar-border: #1a1d26;
+}
+
+/* -----------------------------------------------
+   Base HTML reset
+----------------------------------------------- */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
