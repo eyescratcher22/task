@@ -74,6 +74,21 @@ export default function Insights() {
   const totalIncome = calcTotalIncome(transactions)
   const totalExpenses = calcTotalExpenses(transactions)
 
+  // Extra insight calculations
+  const expenseTxns = transactions.filter(t => t.type === 'expense')
+  const highValueCount = expenseTxns.filter(t => t.amount >= 5000).length
+  
+  const categoryFreq = {}
+  expenseTxns.forEach(t => { categoryFreq[t.category] = (categoryFreq[t.category] || 0) + 1 })
+  let mostFreqCategory = 'None'
+  let maxFreq = 0
+  for (const cat in categoryFreq) {
+    if (categoryFreq[cat] > maxFreq) {
+      maxFreq = categoryFreq[cat]
+      mostFreqCategory = cat
+    }
+  }
+
   return (
     <div className="insights-page">
       <div className="insights-page__header">
@@ -207,6 +222,49 @@ export default function Insights() {
             </div>
           </div>
         </div>
+
+        {/* 7. Transaction Volume */}
+        <InsightCard
+          icon={
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M4 6h16M4 12h16M4 18h7" />
+            </svg>
+          }
+          label="Total Transactions"
+          value={transactions.length}
+          sub={`${transactions.filter(t => t.type === 'income').length} deposits, ${expenseTxns.length} payments`}
+          trend="neutral"
+          trendLabel="All-time volume"
+        />
+
+        {/* 8. High Value Purchases */}
+        <InsightCard
+          icon={
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z" />
+            </svg>
+          }
+          label="High-Value Purchases"
+          value={highValueCount}
+          sub="Transactions over ₹5k"
+          trend={highValueCount < 5 ? 'positive' : 'negative'}
+          trendLabel={highValueCount < 5 ? 'Controlled spending' : 'Multiple large expenses'}
+        />
+
+        {/* 9. Most Frequent Expense */}
+        <InsightCard
+          icon={
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          }
+          label="Most Frequent Expense"
+          value={mostFreqCategory}
+          sub={`${maxFreq} separate transactions`}
+          trend="negative"
+          trendLabel="Top frequency category"
+        />
 
       </div>
     </div>

@@ -70,8 +70,8 @@ export default function SpendingBreakdown() {
                 nameKey="category"
                 cx="50%"
                 cy="50%"
-                innerRadius={54}
-                outerRadius={80}
+                innerRadius={60}
+                outerRadius={90}
                 paddingAngle={2}
                 onMouseEnter={(_, index) => setActiveIndex(index)}
                 onMouseLeave={() => setActiveIndex(null)}
@@ -81,20 +81,25 @@ export default function SpendingBreakdown() {
                   <Cell
                     key={entry.category}
                     fill={CATEGORY_COLORS[entry.category] || '#999'}
-                    opacity={activeIndex === null || activeIndex === index ? 1 : 0.4}
-                    style={{ cursor: 'pointer', transition: 'opacity 0.2s ease' }}
+                    opacity={activeIndex === null || activeIndex === index ? 1 : 0.3}
+                    style={{ cursor: 'pointer', transition: 'opacity 0.2s ease, transform 0.2s ease' }}
                   />
                 ))}
               </Pie>
-              <Tooltip content={<CustomTooltip />} />
             </PieChart>
           </ResponsiveContainer>
 
-          {/* Center label */}
+          {/* Dynamic center label */}
           <div className="breakdown__center">
-            <span className="breakdown__center-label">Total</span>
+            <span className="breakdown__center-label">
+              {activeIndex !== null ? data[activeIndex].category : 'Total'}
+            </span>
             <span className="breakdown__center-value">
-              {formatCurrency(data.reduce((s, d) => s + d.amount, 0))}
+              {formatCurrency(
+                activeIndex !== null 
+                  ? data[activeIndex].amount 
+                  : data.reduce((s, d) => s + d.amount, 0)
+              )}
             </span>
           </div>
         </div>

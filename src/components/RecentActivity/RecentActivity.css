@@ -77,11 +77,11 @@
   font-weight: var(--weight-semibold);
 }
 
-/* Monochrome positive/negative indicators */
+/* Luxury positive/negative indicators */
 .recent-activity__amount--income {
-  color: var(--text-primary);
+  color: var(--income);
 }
 
 .recent-activity__amount--expense {
-  color: var(--text-secondary);
+  color: var(--expense);
 }
