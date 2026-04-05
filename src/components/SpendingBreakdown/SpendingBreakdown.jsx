@@ -62,7 +62,7 @@ export default function SpendingBreakdown() {
       <div className="breakdown__body">
         {/* Donut chart */}
         <div className="breakdown__chart">
-          <ResponsiveContainer width="100%" height={200}>
+          <ResponsiveContainer width="100%" height={260}>
             <PieChart>
               <Pie
                 data={data}

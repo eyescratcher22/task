@@ -22,18 +22,18 @@ export const CATEGORIES = [
   'Investment Return',
 ]
 
-// Category color mapping — muted, hand-picked palette
+// Category color mapping — premium luxury palette
 export const CATEGORY_COLORS = {
-  'Food & Dining':     '#6b7fb5',  // periwinkle blue
-  'Transportation':    '#7a9e7e',  // sage green
-  'Shopping':          '#c48b6a',  // warm terracotta
-  'Bills & Utilities': '#8b7eb8',  // soft violet
-  'Entertainment':     '#c4a55a',  // muted gold
-  'Healthcare':        '#6aadad',  // muted teal
-  'Education':         '#a87a9e',  // dusty mauve
-  'Salary':            '#3a9e68',  // forest green (income)
-  'Freelance':         '#5b82a8',  // slate blue (income)
-  'Investment Return': '#7aaa6b',  // olive green (income)
+  'Food & Dining':     '#7B3F00',  // Rich chocolate/amber
+  'Transportation':    '#4A5D23',  // Deep olive
+  'Shopping':          '#8c2b2b',  // Deep ruby
+  'Bills & Utilities': '#2B3A67',  // Midnight sapphire
+  'Entertainment':     '#d4af37',  // Metallic gold
+  'Healthcare':        '#416A59',  // Sea emerald
+  'Education':         '#6B445A',  // Imperial amethyst
+  'Salary':            '#2d5a27',  // Deep emerald (income)
+  'Freelance':         '#1F3A3D',  // Dark cyan
+  'Investment Return': '#B8860B',  // Dark goldenrod (income)
 }
 
 export const INCOME_CATEGORIES = ['Salary', 'Freelance', 'Investment Return']

@@ -15,7 +15,6 @@ export default function Header() {
   return (
     <header className="header">
       <div className="header__logo">
-        <span className="header__logo-mark">F</span>
         <span className="header__logo-text">FinTrack</span>
       </div>
 

@@ -21,6 +21,8 @@ import TransactionList from './components/TransactionList/TransactionList'
 import TransactionForm from './components/TransactionForm/TransactionForm'
 import Insights from './components/Insights/Insights'
 
+import QuickTransfer from './components/QuickTransfer/QuickTransfer'
+import RecentActivity from './components/RecentActivity/RecentActivity'
 import './App.css'
 
 // Inner shell — needs access to context (must be inside AppProvider)
@@ -48,7 +50,7 @@ function AppShell() {
   )
 }
 
-// Dashboard view — composed from chart + summary components
+// Dashboard view — composed from charts + widgets + summary components
 function DashboardView() {
   return (
     <div className="dashboard">
@@ -57,13 +59,21 @@ function DashboardView() {
         <p className="page-subtitle">Your financial overview at a glance</p>
       </div>
 
-      {/* Summary cards row */}
+      {/* Summary cards row (top) */}
       <SummaryCards />
 
-      {/* Charts row */}
-      <div className="dashboard__charts">
-        <BalanceTrend />
-        <SpendingBreakdown />
+      {/* Main complex grid */}
+      <div className="dashboard__grid">
+        <div className="dashboard__grid-main">
+          <BalanceTrend />
+          <div className="dashboard__grid-sub">
+            <SpendingBreakdown />
+            <QuickTransfer />
+          </div>
+        </div>
+        <div className="dashboard__grid-side">
+          <RecentActivity />
+        </div>
       </div>
     </div>
   )

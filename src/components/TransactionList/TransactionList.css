@@ -54,7 +54,7 @@
 
 .btn--primary {
   background: var(--accent);
-  color: white;
+  color: var(--accent-text);
   border-color: var(--accent);
 }
 
@@ -216,7 +216,7 @@
 }
 
 .txn-table__body {
-  divide-y: var(--border-subtle);
+  /* Rows handle their own borders */
 }
 
 /* ── Transaction row ────────────────────────────── */

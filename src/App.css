@@ -49,34 +49,61 @@
   gap: var(--space-6);
 }
 
-/* Charts row — balance trend takes more space than donut */
-.dashboard__charts {
+/* Main responsive grid for dashboard */
+.dashboard__grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: 2fr 1fr;
   gap: var(--space-4);
   align-items: start;
 }
 
+.dashboard__grid-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.dashboard__grid-sub {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.dashboard__grid-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  /* The side panel can stick to top if content is long */
+  position: sticky;
+  top: calc(58px + var(--space-8));
+}
+
 /* ── Responsive ──────────────────────────────────── */
 
-/* Tablet — sidebar collapses to icon-only (handled in Sidebar.css),
-   we just adjust the margin here */
-@media (max-width: 1024px) {
+/* Tablet */
+@media (max-width: 1100px) {
   .app-main {
     padding: var(--space-6);
   }
+  
+  .dashboard__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard__grid-side {
+    position: static;
+  }
 }
 
-/* On mobile — no sidebar, so zero margin.
-   Bottom nav adds 64px of space at the bottom. */
+/* Mobile */
 @media (max-width: 768px) {
   .app-main {
     margin-left: 0;
     padding: var(--space-4);
-    padding-bottom: calc(var(--space-16) + var(--space-4)); /* room for bottom nav */
+    padding-bottom: calc(var(--space-16) + var(--space-4));
   }
 
-  .dashboard__charts {
+  .dashboard__grid-sub {
     grid-template-columns: 1fr;
   }
 }

@@ -44,12 +44,13 @@
 
 .sidebar__nav-item:hover {
   background: var(--sidebar-hover);
-  color: #c8cce0;
+  color: var(--text-primary);
 }
 
-.sidebar__nav-item--active {
+.sidebar__nav-item--active,
+.sidebar__nav-item--active:hover {
   background: var(--sidebar-active);
-  color: var(--sidebar-active-text) !important;
+  color: var(--sidebar-active-text);
 }
 
 .sidebar__nav-icon {

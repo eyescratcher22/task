@@ -1,0 +1,87 @@
+.recent-activity {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.recent-activity__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recent-activity__title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.recent-activity__empty {
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+  text-align: center;
+  padding: var(--space-4) 0;
+}
+
+.recent-activity__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.recent-activity__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: opacity var(--transition-fast);
+}
+
+.recent-activity__item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.recent-activity__item:hover {
+  opacity: 0.8;
+}
+
+.recent-activity__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recent-activity__desc {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.recent-activity__date {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.recent-activity__amount {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+/* Monochrome positive/negative indicators */
+.recent-activity__amount--income {
+  color: var(--text-primary);
+}
+
+.recent-activity__amount--expense {
+  color: var(--text-secondary);
+}

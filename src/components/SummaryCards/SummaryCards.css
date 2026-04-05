@@ -8,38 +8,25 @@
 .summary-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   box-shadow: var(--shadow-sm);
   transition:
-    box-shadow var(--transition-fast),
+    box-shadow var(--transition-normal),
     transform var(--transition-fast),
-    border-color var(--transition-fast);
+    border-color var(--transition-normal);
   position: relative;
   overflow: hidden;
+  backdrop-filter: blur(12px);
 }
-
-.summary-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-}
-
-.card--balance::before { background: var(--accent); }
-.card--income::before  { background: var(--income); }
-.card--expense::before { background: var(--expense); }
 
 .summary-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-  border-color: var(--border-default);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  border-color: var(--text-primary);
 }
 
 /* Header row */

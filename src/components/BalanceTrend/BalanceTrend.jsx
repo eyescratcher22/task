@@ -75,12 +75,12 @@ export default function BalanceTrend() {
             <AreaChart data={data} margin={{ top: 8, right: 8, left: -10, bottom: 0 }}>
               <defs>
                 <linearGradient id="incomeGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3a9e68" stopOpacity={0.2} />
-                  <stop offset="95%" stopColor="#3a9e68" stopOpacity={0} />
+                  <stop offset="5%" stopColor="var(--income)" stopOpacity={0.2} />
+                  <stop offset="95%" stopColor="var(--income)" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="expenseGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#943d3d" stopOpacity={0.2} />
-                  <stop offset="95%" stopColor="#943d3d" stopOpacity={0} />
+                  <stop offset="5%" stopColor="var(--expense)" stopOpacity={0.2} />
+                  <stop offset="95%" stopColor="var(--expense)" stopOpacity={0} />
                 </linearGradient>
               </defs>
 
@@ -116,21 +116,21 @@ export default function BalanceTrend() {
                 type="monotone"
                 dataKey="income"
                 name="Income"
-                stroke="#3a9e68"
+                stroke="var(--income)"
                 strokeWidth={2}
                 fill="url(#incomeGrad)"
                 dot={false}
-                activeDot={{ r: 5, fill: '#3a9e68', stroke: 'var(--bg-surface)', strokeWidth: 2 }}
+                activeDot={{ r: 5, fill: 'var(--income)', stroke: 'var(--bg-surface)', strokeWidth: 2 }}
               />
               <Area
                 type="monotone"
                 dataKey="expenses"
                 name="Expenses"
-                stroke="#943d3d"
+                stroke="var(--expense)"
                 strokeWidth={2}
                 fill="url(#expenseGrad)"
                 dot={false}
-                activeDot={{ r: 5, fill: '#943d3d', stroke: 'var(--bg-surface)', strokeWidth: 2 }}
+                activeDot={{ r: 5, fill: 'var(--expense)', stroke: 'var(--bg-surface)', strokeWidth: 2 }}
               />
             </AreaChart>
           </ResponsiveContainer>
