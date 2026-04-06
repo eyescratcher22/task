@@ -70,8 +70,8 @@ export default function SpendingBreakdown() {
                 nameKey="category"
                 cx="50%"
                 cy="50%"
-                innerRadius={60}
-                outerRadius={90}
+                innerRadius="65%"
+                outerRadius="90%"
                 paddingAngle={2}
                 onMouseEnter={(_, index) => setActiveIndex(index)}
                 onMouseLeave={() => setActiveIndex(null)}
